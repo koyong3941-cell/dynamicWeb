@@ -1,0 +1,18 @@
+package com.kh.web.member.model.service;
+
+import com.kh.web.common.Template;
+import com.kh.web.member.model.dao.MemberDao;
+
+public class MemberService {
+	private MemberDao md = new MemberDao();
+	
+	public int insertMember(MemberDto member) {
+		SqlSession sqlSession = Template.getSqlSession();
+		int result = 0;
+		
+		result = md.insertMember();
+				
+		return result;
+	}
+
+}

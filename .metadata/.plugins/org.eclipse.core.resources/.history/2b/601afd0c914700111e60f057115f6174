@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>요청을 보낼 수 있는 페이지</title>
+<style>
+ul{
+	list-style: none;
+	line-height: 200%;
+}
+</style>
+</head>
+<body>
+<pre>hello html</pre>
+	<h1>요청을 보낼 수 있는 페이지</h1>
+	
+	<pre>
+	<form method = "get" action="http://localhost:8088/first/second.do">
+	<ul>
+		<li>
+		 이름: <input type = "text" name = "name">
+		</li>
+		<li>
+		 성별: 
+		 남자 <input type = "radio" name = "gender" value="남자">
+		 여자 <input type = "radio" name = "gender" value="여자">
+		 아파치 헬리콥터 <input type = "radio" name = "gender" value="아파치 헬리콥터">	
+		</li>
+		<li>
+		나이 : <input type = "number" name = "age">
+		</li>
+		<li>
+		사는 지역 :
+		<select name = "city">
+			<option>서울</option>	
+			<option value="제주도">제주도</option>
+		</select>
+		</li>
+		<li>
+		키 : <input type = "range" min="130" max="220" name = "height"/>	
+		</li>
+		<li>
+		좋아하는 음식(모두 골라~)
+		햄버거 <input type = "checkbox" name = "food" value="햄버거" />
+		제육볶음 <input type = "checkbox" name = "food" value="제육볶음" />
+		피자 <input type = "checkbox" name = "food" value="피자" />
+		돈가스 <input type = "checkbox" name = "food" value="돈가스" />
+		</li>
+		<li></li>
+	</ul>
+	<input type ="submit"/><br>
+	</form>
+	
+<a href ="http://localhost:8088/first/">돌아가기</a>
+</body>
+</html>

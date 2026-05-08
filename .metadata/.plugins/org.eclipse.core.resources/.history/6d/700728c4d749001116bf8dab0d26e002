@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>	
+<mapper namespace="member-mapper">
+<insert id="insertCinema" parameterType="cinema"> INSERT INTO CINEMA_LIST ( CINEMA_ID ,CINEMA_NAME ,CINEMA_GENRE ,CINEMA_DIRACTOR ,REGI_DATE ) VALUES ( SEQ_CINEMA_ID.NEXTVAL ,#{cinemaName} ,#{cinemaGenre} ,#{cinemaDiractor} ,SYSDATE ) </insert>
+<delete id="deleteCinema"> DELETE FROM CINEMA_LIST WHERE CINEMA_ID = #{cinemaId} </delete>
+<select id="selectCinemaAll" resultType="cinema"> SELECT CINEMA_ID ,CINEMA_NAME ,CINEMA_GENRE ,CINEMA_DIRACTOR ,REGI_DATE FROM CINEMA_LIST ORDER BY CINEMA_ID ASC </select>
+<update id="updateCinema"> UPDATE CINEMA_LIST SET CINEMA_NAME = #{cinemaName} ,CINEMA_GENRE = #{cinemaGenre} ,CINEMA_DIRACTOR = #{cinemaDiractor} WHERE CINEMA_ID = #{cinemaId} </update>
+</mapper>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>요청을 보낼 수 있는 페이지</title>
+<style>
+ul{
+	list-style: none;
+	line-height: 200%;
+}
+</style>
+</head>
+<body>
+<pre>hello post</pre>
+	<h1>사용자 정보 주고 받기</h1>
+	<pre>
+		특징: 
+		1. POST방식으로 요청을 보내면 Body영역에 데이터를 포함시켜 요청
+		=> 사용자가 입력한 값들이 url에 노출되지 않음
+		=> 로그인, 회원가입 같은 기능들은 post 방식이 적합함
+		그래서 나온 기술 > https 종단 간 송신 시 패킷 캡처에 보안을 넣은 기술
+		
+		2. 전송하는 길이에 제약이 없음
+		=> 즉, 게시글 작성 같은 기능도 POST 방식이 적합
+		
+		3. 최대 요청 받는 시간이 존재함
+		
+		4. 새롭게 데이터를 만들어내는 기능에 사용됨 
+
+	</pre>
+
+	
+	<p>정보를 입력하신 뒤 정보 보내기 버튼을 클릭해주세요</p>
+	<!-- 
+		form 태그 안에 존재하는 submit타입의 버튼 클릭 시
+		form 태그 속성 중에 action 속성에 작성된 url로 요청 보냄
+		컨트롤러로 요청을 보내야 함 > Servlet
+		
+		http://localhost:8088/first
+	 -->
+	<form method = "post" action="http://localhost:8088/first/dododo.do">
+	<ul>
+		<li>
+		 영화 이름: <input type = "text" name = "cinemaName">
+		</li>
+		<li>
+		 장르: 
+		 드라마 <input type = "radio" name = "genre" value="드라마">
+		 느와르 <input type = "radio" name = "genre" value="느와르">
+		 스릴러 <input type = "radio" name = "genre" value="스릴러">
+		 기타 <input type = "radio" name = "genre" value="스릴러">	
+		</li>
+		<li>
+		매표 가격 : <input type = "number" name = "ticketPrice">
+		</li>
+		<li>
+		연령 :
+		<select name = "age">
+			<option value = "전체 관람가">전체 관람가</option>	
+			<option value="19세 관람가">19세 관람가</option>
+			<option value="15세 관람가">15세 관람가</option>
+			<option value="12세 관람가">12세 관람가</option>
+		</select>
+		</li>
+		<li>
+		극장 메뉴(모두 골라~)
+		팝콘 <input type = "checkbox" name = "cinemaFood" value="팝콘" />
+		시네마 세트<input type = "checkbox" name = "cinemaFood" value="시네마 세트" />
+		시네마 플러스 세트<input type = "checkbox" name = "cinemaFood" value="시네마 플러스 세트" />
+		앱솔루트 시네마 세트<input type = "checkbox" name = "cinemaFood" value="앱솔루트 시네마 세트" />
+		</li>
+		<li></li>
+	</ul>
+	<input type ="submit"/><br>
+	</form>
+<a href ="http://localhost:8088/first/">돌아가기</a>
+</body>
+</html>

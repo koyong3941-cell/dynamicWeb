@@ -1,0 +1,45 @@
+package com.kh.web.member.controller;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.kh.web.member.model.dto.MemberDto;
+
+
+@WebServlet("/Join.do")
+public class JoinController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+
+    public JoinController() {
+        super();
+    }
+
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// post 인코딩 설정
+		request.setCharacterEncoding("UTF-8");
+		
+		// request 객체로부터 값 요청
+		
+		String userId = request.getParameter("userId");
+		String userPwd = request.getParameter("userPwd");
+		String userName = request.getParameter("userName");
+		String userEmail = request.getParameter("userEmail");
+		// 가공
+		MemberDto member = new MemberDto(userId, userPwd, userName, userEmail);
+		// 요청처리 > 서비스 단으로 던짐
+		new MemberService().insertMember();
+	}
+
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		doGet(request, response);
+	}
+
+}

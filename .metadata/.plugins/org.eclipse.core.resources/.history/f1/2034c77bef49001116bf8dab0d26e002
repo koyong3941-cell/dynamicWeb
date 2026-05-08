@@ -1,0 +1,54 @@
+package com.kh.web.member.controller;
+
+import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.kh.web.member.model.dto.MemberDto;
+import com.kh.web.member.model.service.MemberService;
+
+@WebServlet("/login.do")
+public class LoginController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+    public LoginController() {
+        super();
+
+    }
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		request.setCharacterEncoding("UTF-8");
+		
+		String userId = request.getParameter("userId");
+		String userPwd = request.getParameter("userPwd");
+		
+		System.out.println("====== [입력값 체크] ======");
+	    System.out.println("ID : " + userId);
+	    System.out.println("==========================");
+
+		MemberDto member = new MemberDto();
+		
+		member.setUserId(userId);
+		member.setUserPwd(userPwd);
+
+		MemberDto loginMember = new MemberService().login(member); // 전통적인 session 방식 로그인 규모가 작은 프로젝트에서 구현됨
+		// request: 해당 request를 포워딩한 응답 JSP 까지만 사용 가능
+		if(loginMember != null) {
+			request.setAttribute("userInfo", loginMember);
+			System.out.println("로그인 성공");
+			
+		} else {
+			request.setAttribute("message", "로그인에 실패했습니다.");
+			request.getRequestDispatcher("/WEB-INF/views/common/fail_page.jsp").forward(request, response);
+		}
+		
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		doGet(request, response);
+	}
+
+}

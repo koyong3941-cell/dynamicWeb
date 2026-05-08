@@ -1,0 +1,16 @@
+package com.kh.web.member.model.dto;
+
+public class UpdatePwdDto {
+	private String userPwd;
+	private String updatePwd;
+	private Long userNo;
+	
+	public UpdatePwdDto() {}
+	
+	public UpdatePwdDto(String userPwd, String updatePwd, Long userNo) {
+		super();
+		this.userPwd = userPwd;
+		this.updatePwd = updatePwd;
+		this.userNo = userNo;
+	}
+}

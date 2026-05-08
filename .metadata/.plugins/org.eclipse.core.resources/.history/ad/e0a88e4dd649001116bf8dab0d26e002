@@ -1,0 +1,9 @@
+package com.kh.web.member.model.service;
+
+public class memberService {
+	
+	public memberDto insertMember() {
+		
+	}
+
+}

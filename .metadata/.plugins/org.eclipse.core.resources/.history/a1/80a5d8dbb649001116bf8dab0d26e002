@@ -1,0 +1,18 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kh Academy</title>
+</head>
+<body>
+<!--  web 환경에서의 CRUD 구현
+* 회원 서비스
+	로그인/로그아웃/회원가입/내 정보 조회/ 내 정보 변경/ 비밀번호 변경/ 회원탈퇴
+* 일반 게시판 서비스
+* 사진 게시판 서비스
+ -->
+
+</body>
+</html>

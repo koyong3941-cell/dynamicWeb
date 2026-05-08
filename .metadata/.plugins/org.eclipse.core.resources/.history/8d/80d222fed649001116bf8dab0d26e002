@@ -1,0 +1,12 @@
+package com.kh.web.member.model.service;
+
+import com.kh.web.member.model.dao.MemberDao;
+
+public class MemberService {
+	private MemberDao md = new MemberDao();
+	
+	public void insertMember(MemberDto member) {
+		
+	}
+
+}

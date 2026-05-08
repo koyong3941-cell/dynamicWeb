@@ -1,0 +1,12 @@
+package com.kh.web.member.model.dto;
+
+public class MemberDto {
+	private String userNo;
+	private String userId;
+	private String userNo;
+	private String userNo;
+	private String userNo;
+	private String userNo;
+	
+
+}

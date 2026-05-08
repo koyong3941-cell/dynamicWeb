@@ -1,0 +1,15 @@
+package com.kh.web.member.model.dto;
+
+import java.sql.Date;
+
+public class MemberDto {
+	private Long userNo; // userNum이 0으로 리턴되었을때 
+	private String userId;
+	private String userPwd;
+	private String userName;
+	private Date enrollDate;
+	private Date modifyDate;
+	private boolean status;
+	
+
+}

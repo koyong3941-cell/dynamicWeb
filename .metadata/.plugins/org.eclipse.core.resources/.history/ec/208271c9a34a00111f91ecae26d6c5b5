@@ -1,0 +1,7 @@
+package com.kh.web.member.model.dto;
+
+public class UpdatePwdDto {
+	private String userPwd;
+	private String updatePwd;
+	private Long userNo;
+}

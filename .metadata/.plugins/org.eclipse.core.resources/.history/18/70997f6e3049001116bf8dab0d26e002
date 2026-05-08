@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Hello Html</title>
+</head>
+<body>
+	<h1></h1>
+	 <h1>요청 페이지</h1>
+	 <a href ="http://localhost:8088/first/views/request_get.html">첫번째 방법</a>
+	 <a href ="views/request_get.html">두번째 방법</a>
+	 <a href ="views/request_get2.html">다른 나만의 페이지</a>
+	 <a href ="views/request_post.html">POST 방식..!</a>
+</body>
+</html>
