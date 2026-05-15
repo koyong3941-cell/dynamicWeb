@@ -1,0 +1,162 @@
+/* 로그인 모달 전용 크기 */  
+.modal-overlay {
+    display: none;             /* 초기 상태 숨김 */
+    position: fixed !important; /* 화면에 박제 */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6) !important;
+    
+    /* [핵심 1] 모든 요소보다 위에 위치 (숫자를 아주 크게) */
+    z-index: 9999999 !important; 
+    
+    /* 정중앙 정렬 */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+/* 모달 컨텐츠 박스 */
+.login-box {
+    position: relative !important;
+    z-index: 10000000 !important;
+    pointer-events: auto !important;
+    
+    /* 너비와 여백 조정 */
+    width: 90%;
+    max-width: 520px;           /* 가로폭을 좀 더 넉넉하게 수정 */
+    padding: 60px 50px;         /* 상하 60px, 좌우 50px로 균형 조정 */
+    
+    background: #0a0a0a;
+    margin: 0 !important;
+    top: unset !important;
+    
+ 
+}
+
+/* [핵심 2] 닫기 버튼 전용 스타일 */
+.modal-close {
+    position: absolute !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px !important;
+    height: 40px !important;
+    
+    /* 디자인 초기화 */
+    background: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 40px !important;
+    font-weight: bold !important;
+    
+    /* [핵심 3] 클릭 차단 요소 방지 */
+    cursor: pointer !important;
+    z-index: 10000001 !important;
+    pointer-events: auto !important;
+    
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    color: #d34e4e !important; /* 타르코프 레드 */
+}
+
+/* 만약 JS 실행 전에는 숨겨야 하므로 아래처럼 처리 */
+#loginModal, #trailerModal {
+    display: none; 
+}
+
+/* 2. 모달 박스: 위로 치우치는 속성들 제거 */
+.login-box, .modal-content {
+    position: relative !important; /* absolute나 fixed가 들어가면 flex 정렬이 깨짐 */
+    margin: 0 auto !important;     /* 불필요한 마진 제거 */
+    top: unset !important;         /* 혹시 모를 top 값 초기화 */
+    
+    /* 디자인 스타일 */
+    width: 90%;
+    max-width: 550px;
+    background: #0a0a0a;
+    padding: 50px 40px;
+    clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 100%, 0 9px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.login-box {
+    max-width: 450px;
+    padding: 40px;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.login-form h2 {
+    font-family: 'VinSansPro-Light', sans-serif;
+    color: #fff;
+    font-size: 24px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* 입력창 그룹 */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 92%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+/* 로그인 버튼 보정 */
+.login-submit {
+    width: 100% !important;
+    height: 50px !important;
+    margin-top: 10px;
+}
+
+.login-footer {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #666;
+    font-family: 'Oswald', sans-serif;
+    cursor: pointer;
+}
+
+.login-footer span:hover {
+    color: #fff;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none !important;
+    border: none !important;
+    color: white !important;
+    font-size: 30px !important;
+    cursor: pointer !important;
+    z-index: 9999999 !important; /* 모달 내부에서 가장 위에 있도록 */
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #d34e4e !important; /* 타르코프 레드 포인트 */
+}

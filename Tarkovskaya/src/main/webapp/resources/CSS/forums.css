@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: #0b0b0b; 
+    color: #a4a4a2;
+    line-height: 1.6;
+}
+
+#wrap {
+    background-image: url("../image/side_background3.jpg"); /* 게시판용 배경 */
+    /* 배경이 안 나올 때 추가해야 하는 필수 속성들 */
+    background-size: cover;          /* 화면에 꽉 차게 */
+    background-position: center;     /* 이미지 중앙 정렬 */
+    background-repeat: no-repeat;    /* 반복 금지 */
+    background-attachment: fixed;    /* 스크롤 시 배경 고정 (타르코프 감성) */
+    
+    /* 높이 설정 (컨텐츠가 적어도 화면 꽉 차게) */
+    min-height: 100vh;
+    width: 100%;
+    display: block !important;
+    
+}
+
+/* 중앙 정렬 컨테이너 (Support Wrapper 기반) */
+.support-wrapper {
+    max-width: 1100px; /* 게시판은 조금 더 넓게 설정 */
+    margin: 60px auto;
+    padding: 40px;
+    border: 1px solid #2d2d2d;
+    background: rgba(10, 10, 10, 0.9); /* 배경 비치게 투명도 조절 */
+    box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+}
+
+/* 헤더 & 섹션 타이틀 */
+.support-header {
+    border-bottom: 2px solid #3d3d3c;
+    padding-bottom: 25px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.support-header h1 {
+    font-family: 'Oswald', sans-serif;
+    color: #e5e5e5;
+    font-size: 36px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    color: #9a8866;
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border-left: 4px solid #9a8866;
+    padding-left: 15px;
+}
+
+/* 상태 배지 */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: #1a3a1a;
+    color: #4caf50;
+    font-size: 11px;
+    font-weight: bold;
+    border: 1px solid #2d5a2d;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   [FORUM] 게시판 전용 스타일
+   ========================================= */
+
+.forum-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.forum-table th {
+    font-family: 'Oswald', sans-serif;
+    background: #1a1a1a;
+    color: #9a8866;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px;
+    border-bottom: 2px solid #9a8866;
+    font-size: 14px;
+}
+
+.forum-table td {
+    padding: 15px;
+    border-bottom: 1px solid #1a1a1a;
+    color: #a4a4a2;
+    font-size: 14px;
+    text-align: center;
+}
+
+.forum-table tr:hover {
+    background: rgba(154, 136, 102, 0.05);
+    cursor: pointer;
+}
+
+/* 제목 왼쪽 정렬 및 강조 */
+.title-left {
+    text-align: left !important;
+    color: #ccc !important;
+    font-weight: 500;
+}
+
+/* 글쓰기 버튼 (TAR 스타일) */
+.btn-write {
+    display: inline-block;
+    background: #9a8866;
+    color: #000;
+    font-family: 'Oswald', sans-serif;
+    font-weight: bold;
+    padding: 12px 30px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: 0.3s;
+    float: right;
+    margin-top: 20px;
+}
+
+.btn-write:hover {
+    background: #fff;
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+/* 페이징 영역 */
+.action-footer {
+    margin-top: 40px;
+    clear: both;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.paging-area {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.p-btn {
+    background: #111;
+    border: 1px solid #333;
+    color: #666;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: 'Oswald', sans-serif;
+    transition: 0.2s;
+    outline: none;
+}
+
+.p-btn:hover {
+    border-color: #9a8866;
+    color: #9a8866;
+}
+
+.p-btn.active {
+    background: #9a8866;
+    color: #000;
+    border-color: #9a8866;
+}
+
+/* 기타 유틸리티 */
+.empty-msg {
+    padding: 80px 0 !important;
+    color: #444 !important;
+    font-style: italic;
+    font-size: 16px;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 40px;
+    color: #555;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.back-link:hover { color: #9a8866; }
+
+
+.btn-status {
+    background: transparent;
+    color: #ff4444; /* 미인증 상태 - 경고 레드 */
+    border: 1px solid #ff4444;
+    padding: 8px 20px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-status:hover {
+    background: #ff4444;
+    color: #000;
+    box-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+}
+
+/* 로그아웃 버튼 스타일 */
+.btn-logout {
+    background: #222;
+    color: #888;
+    border: 1px solid #444;
+    padding: 6px 15px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-logout:hover {
+    background: #333;
+    color: #e5e5e5;
+    border-color: #9a8866; /* 타르코프 골드 포인트 */
+}
+
+/* 헤더 사용자 정보 텍스트 보정 */
+#header_3 span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 버튼 클릭 효과 (Active) */
+.btn-status:active, .btn-logout:active {
+    transform: scale(0.95);
+    filter: brightness(0.8);
+}

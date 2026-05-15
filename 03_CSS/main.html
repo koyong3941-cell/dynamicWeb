@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>실습</title>
+<style>
+   
+  body, html {
+        margin: 0;
+        padding: 0;
+        background-color: #000;
+        width: 100%;
+        height: 100%;
+        overflow: hidden; /* 브라우저 기본 스크롤바 제거 */
+    }
+
+#main-1 { flex: 1.5; }
+#content_2 { flex: 6; display: flex; flex-direction: column; }
+#main-3 { flex: 2.5; }
+#background::-webkit-scrollbar { display: none; }
+
+</style>
+<link rel="stylesheet" href="CSS/background.css"/>
+<link rel="stylesheet" href="CSS/logo.css"/>
+<link rel="stylesheet" href="CSS/util2.css"/>
+<link rel="stylesheet" href="CSS/footer.css"/>
+<link rel="stylesheet" href="CSS/button.css"/>
+<link rel="stylesheet" href="CSS/header.css"/>
+<link rel="stylesheet" href="CSS/login.css"/>
+
+</head>
+<body>
+    <div id="background">
+        
+        <!-- 첫 번째 페이지 -->
+        <div id="wrap">
+            <header>
+                <div id="header_1"><div id="logo2"></div></div>
+                <div id="header_2">
+                    <a href="#">Expansions</a>
+                    <a href="#">News</a>
+                    <a href="#">Support</a>
+                    <a href="#">Rating</a>
+                </div>
+                <div id="header_3">
+    <button type="button" onclick="openLoginModal()">Login</button>
+</div>
+
+
+            </header>
+            
+            <main>
+                <div id="main-1"></div>
+                <div id="content_2">
+                    <div class="main-logo-box"></div>
+                </div>
+                    <div class="main-btns">
+                        <button class="btn-purchase">Purchase <span class="icon">✔</span></button>
+                        <button type="button" class="btn-trailer" onclick="window.open('https://youtu.be/JQNT0sSCQVQ?si=3mSBbEbyQS0cpebN')">Trailer <span class="icon">▷</span></button>
+                    </div>
+                    <div id="hero">
+                        <div id=""></div>
+                        <div id="hero-title"></div>
+                        <div id="hero-sub"></div>
+                    </div>
+                    <div id="lect"></div>
+                <div id="main-3"></div>
+            </main>
+            
+        </div>
+
+        <!-- 두 번째 페이지  -->
+        <div class="section2">
+            <video autoplay muted loop playsinline class="back-video">
+        <source src="image/mainvideo.mp4" type="video/mp4">
+    </video>
+            <div class="feature-container">
+                <h2 class="section-title">BETS ARE <span style="color: #d34e4e;">MADE</span></h2>
+                <div class="feature-grid">
+                    <p style="font-size: 20px; color: #ccc;">Play the competitive PvPvE first-person shooter with tactical team modes.<br>
+                        EFT: Arena perfectly combines the hardcore mechanics of Escape from Tarkov and fast-paced gameplay of<br> session matches.</p>
+                </div>
+            </div>
+        </div>
+
+    <!-- 세 번째 페이지  -->   
+
+       <div class="section3">
+            <div class="feature-container2">
+                <h2 class="section-title">CUSTOM <span style="color: #d34e4e;">PRESET</span> SYSTEM</h2>
+                <div class="feature-grid2">
+                    <p style="font-size: 20px; color: #ccc;">You can create a unique in-game preset by customizing<br> equipment, weapons, attachments, plate carrier contents, and<br> appearance for each class..</p>
+                </div>
+            </div>
+            <footer>
+            </footer>
+        </div>
+    
+        <!-- 네 번째 페이지  -->   
+
+       <div class="section4">
+            <div class="feature-container3">
+                <h2 class="section-title">WE'VE <span style="color: #d34e4e;">REWRITTEN</span><br> THE STANDARDS</h2>
+                <div class="feature-grid3">
+                    <p style="font-size: 20px; color: #ccc;">1000+ models of equipment and weapons, brought as close to reality as possible.<br> Comprehensive weapon customization: infinite combinations of sights, gadgets, and accessories to create unique builds.</p>
+                </div>
+            </div>
+            <footer>
+                <div id="footer_1">
+                    <div id="footer_2">
+                        <p id="p_2">
+                            © 2015-2026 BATTLESTATE GAMES LIMITED. All rights reserved.
+                        </p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    
+    </div>  <!-- #background 끝 -->
+
+    <!-- 로그인 모달 레이아웃 -->
+<div id="loginModal" class="modal-overlay" onclick="closeLoginModal(event)">
+    <div class="modal-content login-box" onclick="event.stopPropagation()"> 
+        <button type="button" class="modal-close" onclick="closeLoginModal()">×</button>
+        
+        <div class="login-form">
+            <h2>USER LOGIN</h2>
+            <div class="input-group">
+                <input type="text" placeholder="EMAIL OR USERNAME" />
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="PASSWORD" />
+            </div>
+            <button class="btn-purchase login-submit">LOGIN</button>
+            <div class="login-footer">
+                <span>FORGOT PASSWORD?</span>
+                <span>REGISTRATION</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+    function openLoginModal() {
+        const modal = document.getElementById('loginModal');
+        if (modal) modal.style.display = 'flex';
+    }
+
+    function closeLoginModal(e) {
+        const modal = document.getElementById('loginModal');
+        
+        // 1. 버튼 클릭 시 (인자 e가 없거나 e가 MouseEvent가 아닐 때)
+        // 2. 배경 클릭 시 (e.target이 modal 본인일 때)
+        if (!e || e.target === modal || e.currentTarget.classList.contains('modal-close')) {
+            modal.style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>

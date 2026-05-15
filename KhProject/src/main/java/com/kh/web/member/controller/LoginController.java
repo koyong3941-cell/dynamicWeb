@@ -46,6 +46,7 @@ public class LoginController extends HttpServlet {
 		// 세션 로그인 방식(서버 메모리에 자원 저장)
 		HttpSession session = request.getSession();
 		session.setAttribute("userInfo", loginMember);
+		session.setAttribute("alertMsg","로그인 성공");
 		response.sendRedirect("/kh");
 			
 		} else {

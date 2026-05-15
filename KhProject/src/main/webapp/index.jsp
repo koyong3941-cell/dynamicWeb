@@ -16,9 +16,18 @@
 	사진 게시글 조회(썸네일), 상세조회, 게시글 작성(다중 파일 업로드)
  -->
 
- 
 <jsp:include page="/WEB-INF/views/include/header.jsp"/>
 <jsp:include page="/WEB-INF/views/include/main.jsp"/>
 <jsp:include page="/WEB-INF/views/include/footer.jsp"/>
+
+<!-- 예고편 -->
+
+<a href = "">노인서트</a>
+<a href = "">노인서트 노셀렉트</a>
+
+
+
+
+
 </body>
 </html>

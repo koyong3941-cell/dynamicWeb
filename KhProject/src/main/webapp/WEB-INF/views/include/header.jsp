@@ -84,8 +84,14 @@
 </head>
 
 <body id="page-top">
-
-
+	<c:if test = "${ not empty alertMsg }">
+	<script>
+		alertify.success('${ alertMsg }');
+		alertify.alert('Alert Title', 'Alert Message!', function(){ alertify.success('Ok'); });
+	
+	</script>
+	<c:remove var = "alertMsg" scope="session"/>
+	</c:if>
   <!-- Navigation -->
   <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
     <div class="container">
@@ -100,16 +106,16 @@
       <div class="collapse navbar-collapse" id="navbarResponsive">
         <ul class="navbar-nav text-uppercase ml-auto">
           <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="">HOME</a>
+            <a class="nav-link js-scroll-trigger" href="http://localhost:8085/kh/">HOME</a>
           </li>
           <li class="nav-item">
             <a class="nav-link js-scroll-trigger" href="#">공지사항</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="">게시판</a>
+            <a class="nav-link js-scroll-trigger" href="http://localhost:8085/kh/boards.do?page=1">게시판</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="">사진게시판</a>
+            <a class="nav-link js-scroll-trigger" href="http://localhost:8085/kh/boards.im">사진게시판</a>
           </li>
           <c:choose>
           	<c:when test ="${ empty userInfo }">

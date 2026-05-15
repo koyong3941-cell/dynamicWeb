@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+    <title>Welcome to the Arena</title>
+<style>
+   
+  body, html {
+        margin: 0;
+        padding: 0;
+        background-color: #000;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+#main-1 { flex: 1.5; }
+#content_2 { flex: 6; display: flex; flex-direction: column; }
+#main-3 { flex: 2.5; }
+#background::-webkit-scrollbar { display: none; }
+
+</style>
+<link rel="stylesheet" href="resources/CSS/background.css"/>
+<link rel="stylesheet" href="resources/CSS/logo.css"/>
+<link rel="stylesheet" href="resources/CSS/util2.css"/>
+<link rel="stylesheet" href="resources/CSS/footer.css"/>
+<link rel="stylesheet" href="resources/CSS/button.css"/>
+<link rel="stylesheet" href="resources/CSS/header.css"/>
+<link rel="stylesheet" href="resources/CSS/login.css"/>
+<link rel="stylesheet" href="resources/CSS/register.css"/>
+
+</head>
+<body>
+    <div id="background">
+        
+        <!-- 첫 번째 페이지 -->
+        <div id="wrap">
+            <header>
+                <div id="header_1"><div id="logo2"></div></div>
+                <div id="header_2">
+                    <a href="#">Expansions</a>
+                    <a href="#">News</a>
+                    <a href="#">Support</a>
+                    <a href="#">Forums</a>
+                </div>
+                <div id="header_3">
+    <button type="button" onclick="openModal('loginModal')">Login</button>
+</div>
+
+
+            </header>
+            
+            <main>
+                <div id="main-1"></div>
+                <div id="content_2">
+                    <div class="main-logo-box"></div>
+                </div>
+                    <div id="hero">
+                        <div id=""></div>
+                        <div id="hero-title"></div>
+                        <div id="hero-sub"></div>
+                    </div>
+                    <div id="lect"></div>
+                <div id="main-3"></div>
+            </main>
+            <div class="main-btns">
+                        <button class="btn-purchase">Purchase <span class="icon">✔</span></button>
+                        <button type="button" class="btn-trailer" onclick="window.open('https://youtu.be/JQNT0sSCQVQ?si=3mSBbEbyQS0cpebN')">Trailer <span class="icon">▷</span></button>
+                    </div>
+        </div>
+
+        <!-- 두 번째 페이지  -->
+        <div class="section2">
+            <video autoplay muted loop playsinline class="back-video">
+        <source src="resources/image/mainvideo.mp4" type="video/mp4">
+    </video>
+            <div class="feature-container">
+                <h2 class="section-title">BETS ARE <span style="color: #d34e4e;">MADE</span></h2>
+                <div class="feature-grid">
+                    <p style="font-size: 20px; color: #ccc;">Play the competitive PvPvE first-person shooter with tactical team modes.<br>
+                        EFT: Arena perfectly combines the hardcore mechanics of Escape from Tarkov and fast-paced gameplay of<br> session matches.</p>
+                </div>
+            </div>
+        </div>
+
+    <!-- 세 번째 페이지  -->   
+
+       <div class="section3">
+            <div class="feature-container2">
+                <h2 class="section-title">CUSTOM <span style="color: #d34e4e;">PRESET</span> SYSTEM</h2>
+                <div class="feature-grid2">
+                    <p style="font-size: 20px; color: #ccc;">You can create a unique in-game preset by customizing<br> equipment, weapons, attachments, plate carrier contents, and<br> appearance for each class..</p>
+                </div>
+            </div>
+        </div>
+    
+        <!-- 네 번째 페이지  -->   
+
+       <div class="section4">
+            <div class="feature-container3">
+                <h2 class="section-title">WE'VE <span style="color: #d34e4e;">REWRITTEN</span><br> THE STANDARDS</h2>
+                <div class="feature-grid3">
+                    <p style="font-size: 20px; color: #ccc;">1000+ models of equipment and weapons, brought as close to reality as possible.<br> Comprehensive weapon customization: infinite combinations of sights, gadgets, and accessories to create unique builds.</p>
+                </div>
+            </div>
+            <footer>
+           <div id="footer_1">
+               <div id="footer_2">
+                   <p id="p_2">
+                       © 2015-2026 BATTLESTATE GAMES LIMITED. All rights reserved.
+                   </p>
+               </div>
+           </div>
+    </footer>
+        </div>
+
+    </div>  <!-- background 끝 -->
+    
+
+    <!-- 로그인 모달 -->
+<div id="loginModal" class="modal-overlay" onclick="closeModal('loginModal', event)">
+    <div class="modal-content login-box" onclick="event.stopPropagation()"> 
+        <button type="button" class="modal-close" onclick="closeModal('loginModal')">×</button>
+        
+        <div class="login-form">
+            <h2>LOG IN</h2>
+            <div class="input-group">
+                <input type="text" placeholder="EMAIL OR USERNAME" />
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="PASSWORD" />
+            </div>
+            <button class="btn-purchase login-submit">LOG IN</button>
+            <div class="login-footer">
+                <span>FORGOT YOUR PASSWORD?</span>
+                <!-- 여기서 회원가입 모달을 열도록 수정 -->
+                <span class="url-span" onclick="openModal('registerationModal')">SIGN UP</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 회원가입 모달 -->
+<div id="registerationModal" class="modal-overlay" onclick="closeModal('registerationModal', event)">
+    <div class="modal-content login-box" onclick="event.stopPropagation()"> 
+        <form action="insert.bo" method="post" onsubmit="return validatePwd();">
+            <button type="button" class="modal-close" onclick="closeModal('registerationModal')">×</button>
+            
+            <div class="login-form">
+                <h2>SIGN UP</h2>
+                <div class="input-group">
+                    <input type="text" name="userId" placeholder="EMAIL OR USERNAME" required />
+                </div>
+                <div class="input-group">
+                    <input type="password" name="userPwd" id="password" placeholder="PASSWORD" required />
+                </div>
+                <div class="input-group">
+
+                    <input type="password" id="password_check" placeholder="CONFIRM PASSWORD" required />
+
+                    <div id="pwChk2" style="font-size: 12px; margin-top: 5px; text-align: left;"></div>
+                </div>
+                <button type="submit" class="btn-purchase login-submit">SIGN UP</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+$(function() {
+    // 실시간 비밀번호 일치 확인
+    // 비밀번호 입력창 두 곳 모두에 이벤트(keyup)를 걸어주는 것이 더 정확합니다.
+    $("#password, #password_check").on("keyup", function() {
+        const p1 = $("#password").val();      
+        const p2 = $("#password_check").val(); 
+        const area = $("#pwChk2");            
+
+        if (p1 === "" || p2 === "") {
+            area.text("");
+            return;
+        }
+
+        if (p1 === p2) {
+            area.text("Password Matched").css("color", "green");
+        } else {
+            area.text("Password Doesn't Match").css("color", "red");
+        }
+    });
+});
+
+
+function validatePwd() {
+    const p1 = $("#password").val();
+    const p2 = $("#password_check").val();
+
+    if (p1 !== p2) {
+        alert("Passwords do not match!");
+        $("#password_check").focus();
+        return false; 
+    }
+    return true; 
+}
+   
+    // 1. 모달 열기 (열려는 모달의 ID를 인자로 받음)
+    function openModal(id) {
+        // 만약 다른 모달이 열려있다면 모두 닫고 싶을 때 (선택 사항)
+        // closeAllModals(); 
+
+        const modal = document.getElementById(id);
+        if (modal) {
+            modal.style.display = 'flex';
+        }
+    }
+
+    // 2. 모달 닫기 (닫으려는 모달의 ID와 이벤트 객체를 받음)
+    function closeModal(id, e) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+
+        // 1) x 버튼을 눌렀을 때 (e가 없거나 currentTarget이 버튼인 경우)
+        // 2) 배경(오버레이)을 직접 눌렀을 때 (e.target === modal)
+        if (!e || e.target === modal || e.currentTarget.tagName === 'BUTTON') {
+            modal.style.display = 'none';
+        }
+    }
+
+    // (보너스) 로그인 모달에서 회원가입 누르면 로그인창 끄고 가입창 띄우기
+    function switchToRegister() {
+        closeModal('loginModal');
+        openModal('registerationModal');
+    }
+	</script>
+</body>
+</html>

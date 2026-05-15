@@ -1,0 +1,118 @@
+        /* 추가적인 입력 폼 전용 스타일 */
+        .write-container {
+            background: rgba(10, 10, 10, 0.9) !important;
+        }
+        
+        .write-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .write-table th {
+            font-family: 'Oswald', sans-serif;
+            color: #9a8866;
+            text-align: left;
+            padding: 15px;
+            width: 150px;
+            background: rgba(26, 26, 26, 0.5);
+            border: 1px solid #333;
+            text-transform: uppercase;
+        }
+
+        .write-table td {
+            padding: 10px;
+            border: 1px solid #333;
+        }
+
+        .input-field {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #444;
+            color: #e5e5e5;
+            padding: 10px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-bottom: 1px solid #9a8866;
+        }
+
+        .textarea-field {
+            width: 100%;
+            background: rgba(5, 5, 5, 0.5);
+            border: 1px solid #333;
+            color: #ccc;
+            padding: 15px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 15px;
+            resize: vertical;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .textarea-field:focus {
+            border-color: #9a8866;
+        }
+
+        .btn-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px; /* 버튼 사이 간격 */
+    margin-top: 20px;
+    clear: both;
+}
+
+/* 공통 버튼 베이스 (취소/등록 동일하게) */
+.btn-cancel, .btn-write {
+    /* 높이를 맞추기 위한 핵심 설정 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px; /* 높이 고정 */
+    min-width: 140px; /* 최소 너비 고정 */
+    
+    padding: 0 25px; 
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-sizing: border-box; /* 패딩 포함 크기 계산 */
+    border: 1px solid transparent;
+    text-decoration: none; /* a 태그일 경우 대비 */
+}
+
+/* 취소 버튼 (ABORT) */
+.btn-cancel {
+    background: #1a1a1a;
+    color: #666;
+    border-color: #333;
+}
+
+.btn-cancel:hover {
+    background: #222;
+    color: #ff4444; /* 마우스 올리면 경고 레드 */
+    border-color: #ff4444;
+}
+
+/* 등록 버튼 (SUBMIT) */
+.btn-write {
+    background: #9a8866; /* TAR 골드 */
+    color: #000;
+    border-color: #9a8866;
+    margin: 0 !important; /* 기존 float/margin 제거 */
+}
+
+.btn-write:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}

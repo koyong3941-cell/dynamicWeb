@@ -1,0 +1,35 @@
+
+.main-logo-box {
+    position: absolute;
+    
+    /* [위치 수정] 배경 이미지의 원하는 지점으로 %를 조절하세요 */
+    left: 15%;      /* 왼쪽에서 20% 지점 */
+    top: 31%;       /* 위에서 10% 지점 */
+    
+    /* [크기 박제] 가로/세로 단위를 vw로 통일하면 배율이 바뀌어도 절대 안 깨집니다 */
+    width: 27vw;    /* 1920 기준 로고가 차지할 가로 너비 */
+    height: 18vw;   /* 로고 이미지의 비율에 맞춰 높이 조절 (vh 대신 vw 권장) */
+    
+    background-image: url("../image/banner2.png") !important;
+    background-size: contain;
+    background-position: left center;
+    background-repeat: no-repeat;
+    
+    z-index: 999;
+    pointer-events: auto;
+
+    /* 위치 잡기 힘들 때 아래 주석을 풀고 빨간 박스를 보며 맞추세요 */
+    /* border: 2px solid red; */
+}
+
+    #logo2 {
+        display: block;
+        width: 350px;
+        height: 80px;
+         
+        background-image: url("../image/escape-from-tarkov-arena-logo-69xl6.avif");
+        background-size: contain;   
+        background-position: left center; 
+        background-repeat: no-repeat; 
+        transform: translate(20px, 0px); 
+    }

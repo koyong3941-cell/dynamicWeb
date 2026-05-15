@@ -20,8 +20,9 @@ public class LogOutController extends HttpServlet {
 	// 로그인 > 인증에 성공한 사용자 정보를 서버 측에 저장
 	// 로그아웃 > 인증에 성공한 사용자 정보를 서버 측에서 제거
 		HttpSession session = request.getSession();
-		// session.removeAttribute("userInfo"); 세션 객체는 유지됨 (메모리 점유)	
-		session.invalidate(); // 즉시 메모리 해제 (자원 효율적)
+		session.removeAttribute("userInfo"); // 세션 객체는 유지됨 (메모리 점유)	
+		// session.invalidate(); // 즉시 메모리 해제 (자원 효율적)
+		session.setAttribute("alertMsg","로그아웃 성공");
 		response.sendRedirect("/kh");
 	}
 	

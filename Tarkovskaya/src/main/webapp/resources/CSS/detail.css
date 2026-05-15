@@ -1,0 +1,178 @@
+        /* 상세 페이지 전용 추가 스타일 */
+        .detail-container {
+            background: rgba(10, 10, 10, 0.95) !important;
+            border-top: 3px solid #9a8866 !important;
+        }
+
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(30, 30, 30, 0.6);
+            padding: 15px 25px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 30px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .info-item span { color: #9a8866; margin-right: 10px; font-weight: bold; }
+
+        .detail-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            color: #e5e5e5;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 5px solid #9a8866;
+            text-transform: uppercase;
+        }
+
+        .detail-content {
+            min-height: 350px;
+            background: rgba(5, 5, 5, 0.4);
+            border: 1px solid #222;
+            padding: 30px;
+            color: #ccc;
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .detail-content::after {
+            content: "END OF FILE";
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            color: #333;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* 상세 페이지 전용 버튼 그룹 */
+        .detail-btns {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #333;
+            padding-top: 30px;
+        }
+
+        .edit-delete-group {
+		    display: flex;
+		    gap: 10px; /* 버튼 사이 간격 10px 고정 */
+		}
+		
+		.edit-delete-group .btn-write, 
+.edit-delete-group .btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px;      /* 리턴 버튼과 동일한 높이 */
+    min-width: 140px;  /* 너비 통일 */
+    padding: 0 20px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+/* MODIFY LOG (수정) - TAR 골드 스타일 */
+.edit-delete-group .btn-write {
+    background: #9a8866;
+    color: #000;
+    border-color: #9a8866;
+    margin: 0 !important; /* 혹시 모를 외부 마진 제거 */
+}
+
+.edit-delete-group .btn-write:hover {
+    background: #fff;
+    border-color: #fff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* TERMINATE (삭제) - 위험 경고 스타일 */
+.edit-delete-group .btn-delete {
+    background: rgba(30, 10, 10, 0.8); /* 어두운 핏빛 배경 */
+    color: #ff4444; /* 선명한 레드 */
+    border: 1px solid #552222;
+}
+
+.edit-delete-group .btn-delete:hover {
+    background: #ff4444;
+    color: #000;
+    border-color: #ff4444;
+    box-shadow: 0 0 15px rgba(255, 68, 68, 0.4);
+}
+
+/* 버튼 클릭 시 반응 */
+.edit-delete-group button:active {
+    transform: scale(0.96);
+}
+		
+        /* 삭제 버튼은 더 위험한 느낌으로 */
+        .btn-delete {
+            background: transparent;
+            color: #552222;
+            border: 1px solid #552222;
+        }
+
+        .btn-delete:hover {
+            background: #662222;
+            color: #fff;
+            border-color: #ff4444;
+        }
+        
+        .btn-return {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px;
+    min-width: 180px;
+    background: rgba(40, 40, 40, 0.5); /* 약간 투명한 다크 그레이 */
+    color: #888;
+    border: 1px solid #444;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+/* 화살표 아이콘 효과 부여 */
+.btn-return::before {
+    content: '<';
+    margin-right: 12px;
+    font-size: 16px;
+    transition: transform 0.3s;
+}
+
+.btn-return:hover {
+    background: #252525;
+    color: #9a8866; /* 타르코프 골드로 강조 */
+    border-color: #9a8866;
+    box-shadow: inset 0 0 10px rgba(154, 136, 102, 0.2);
+}
+
+/* 호버 시 화살표가 왼쪽으로 살짝 움직이는 디테일 */
+.btn-return:hover::before {
+    transform: translateX(-5px);
+}
+
+/* 버튼 클릭 시 눌리는 효과 */
+.btn-return:active {
+    transform: scale(0.98);
+    background: #111;
+}
+   

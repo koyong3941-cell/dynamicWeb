@@ -1,0 +1,202 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* 브라우저 자체 스크롤바는 무조건 숨김 */
+    background-color: #000;
+}
+
+/* 2. 스크롤이 일어나는 실제 부모 컨테이너 */
+#background {
+    width: 100%;
+    height: 100vh;           /* 화면 높이 꽉 채우기 */
+    overflow-y: scroll;        /* 세로 스크롤 허용 */
+    scroll-snap-type: y mandatory; /* 세로 방향 자석 효과 강제 */
+    scroll-behavior: smooth;
+    
+    /* 스크롤바 숨기기 (디자인용) */
+    -ms-overflow-style: none; /* IE */
+    scrollbar-width: none;    /* Firefox */
+}
+
+#background::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+}
+
+/* 3. 각 섹션(페이지) 설정 */
+/* HTML에 있는 #wrap, .section2, .section3, .section4 모두 적용 */
+#wrap, .section2, .section3, .section4 {
+    width: 100%;
+    height: 100vh;           /* 각 섹션은 무조건 화면 가득 차야 함 */
+    scroll-snap-align: start; /* 스크롤이 멈출 지점 */
+    scroll-snap-stop: always; /* 한 번 휠에 한 섹션씩만 이동 */
+    
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;        /* 섹션 밖으로 나가는 콘텐츠 차단 */
+}
+
+/* 2. 각 섹션(페이지) 설정 */
+.section {
+    margin: 0 auto;
+    scroll-snap-align: start; /* 스크롤이 멈출 지점 */
+    scroll-snap-stop: always;  /* 중간에 멈추지 않고 한 페이지씩 이동 */
+    
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+
+
+#background::-webkit-scrollbar {
+    display: none;
+}
+    /* 3. 각 페이지 섹션 (기존 #wrap을 섹션으로 활용) */
+#wrap {
+    
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    scroll-snap-align: start; /* 스크롤이 멈추는 기준점 */
+    scroll-snap-stop: always;
+    
+    /* 배경 설정 (기존 내용 유지) */
+    background-image: url("../image/mainimage.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+    /* 두 번째 페이지 내부 디자인 */
+
+.feature-container {
+   position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+
+
+    /* [위치 조정 핵심 코드] */
+    transform: translate(-200px, 250px); 
+    /* 첫 번째 값(-300px): 왼쪽으로 300px 이동 (양수면 오른쪽) */
+    /* 두 번째 값(-150px): 위쪽으로 50px 이동 (양수면 아래쪽) */
+}
+
+.section2 {
+    background-image: none !important;
+    background-color: transparent !important;
+    /* 수정: 기존에 빠졌던 스냅 설정 보강 */
+    scroll-snap-align: start; 
+}
+
+.back-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0; /* -1 대신 0 혹은 1로 조정 */
+}
+
+.section3 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url("../image/custom.jpg");
+    background-size: cover;
+    background-position: center;
+    /* 수정: 기존에 빠졌던 스냅 설정 보강 */
+    scroll-snap-align: start;
+}
+
+.section4 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url("../image/custom2.jpg");
+    background-size: cover;
+    background-position: center;
+    /* 수정: 기존에 빠졌던 스냅 설정 보강 */
+    scroll-snap-align: start;
+}
+
+.feature-container2 {
+    display: flex;
+    flex-direction: column;
+
+
+    /* [위치 조정 핵심 코드] */
+    transform: translate(555px, 250px); 
+    /* 첫 번째 값(-300px): 왼쪽으로 300px 이동 (양수면 오른쪽) */
+    /* 두 번째 값(-150px): 위쪽으로 50px 이동 (양수면 아래쪽) */
+}
+
+
+.feature-container3 {
+    display: flex;
+    flex-direction: column;
+
+    /* [위치 조정 핵심 코드] */
+    transform: translate(-350px, 370px); 
+    /* 첫 번째 값(-300px): 왼쪽으로 300px 이동 (양수면 오른쪽) */
+    /* 두 번째 값(-150px): 위쪽으로 50px 이동 (양수면 아래쪽) */
+}
+
+.section-title {
+    font-size: 50px;           
+    color: #869ac2;           
+    font-weight: bold;        
+    letter-spacing: 5px;    
+    text-transform: none    ; 
+    margin-bottom: -10px;     
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
+
+.feature-grid {
+    display: flex;
+    gap: 30px;
+    word-break: keep-all;   /* 한글/영어 단어 단위로 예쁘게 끊기 (추천) */
+    overflow-wrap: break-word; /* 단어가 너무 길면 강제로 줄바꿈 */
+    line-height: 1.6;       /* 줄 간격을 넓혀야 가독성이 좋아짐 */
+}
+
+.feature-card {
+    width: 400px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border: 1px solid #333;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.feature-desc {
+    font-size: 18px;          
+    color: #ffffff;           
+    line-height: 1.6;         
+    max-width: 800px;         
+    text-align: center;       
+    margin: 0 auto;           
+    font-family: 'Pretendard', sans-serif; 
+}
+
+.feature-card:hover {
+    border-color: #e5d1a2;
+    transform: translateY(-10px);
+}
+
+.card-img {
+    height: 200px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: #444;
+}
+
+.feature-card h3 {
+    color: #e5d1a2;
+    margin-bottom: 15px;
+}

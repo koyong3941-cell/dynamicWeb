@@ -1,30 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section name="Workbench">
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
-		<item key="selection" value="로그아웃"/>
+		<item key="selection" value="edit"/>
 		<item key="wrap" value="true"/>
 		<item key="casesensitive" value="false"/>
 		<item key="wholeword" value="false"/>
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="findhistory">
-			<item value="로그아웃"/>
-			<item value="nav-item"/>
-			<item value="post"/>
-			<item value="input"/>
-			<item value="action"/>
-			<item value="header"/>
-			<item value="logo"/>
-			<item value="member"/>
-			<item value="jsp"/>
-			<item value="value"/>
-			<item value="pass"/>
-			<item value="email"/>
-			<item value="name"/>
-			<item value="form"/>
-			<item value="Host name"/>
+			<item value="edit"/>
+			<item value="log"/>
+			<item value="te"/>
+			<item value="return"/>
+			<item value="osw"/>
+			<item value="obtain"/>
+			<item value="font"/>
+			<item value="when"/>
+			<item value="forEach"/>
+			<item value="홈으로"/>
+			<item value="head"/>
+			<item value="user"/>
+			<item value="n"/>
+			<item value="mypage"/>
+			<item value="USERno"/>
 		</list>
 		<list key="replacehistory">
+			<item value="refBno"/>
+			<item value="int fileLevel"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

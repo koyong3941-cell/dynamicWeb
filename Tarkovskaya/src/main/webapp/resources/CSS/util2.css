@@ -1,0 +1,41 @@
+#header_2 {
+    display: flex;
+    align-items: flex-end; 
+    justify-content: flex-start;
+    gap: 55px; /* 간격을 살짝 더 벌려 여백의 미를 줍니다 */
+    color: #cfd5d8; 
+    
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px; /* 너무 크면 촌스러울 수 있어 살짝 줄였습니다 */
+    font-weight: 300; /* 얇은 굵기가 훨씬 세련되어 보여요 */
+    
+    padding-right: 50px;
+    padding-bottom: 15px; /* 바닥에서 살짝 더 띄워 가독성 확보 */
+    
+    /* 위치 수정 금지: 기존 값 유지 */
+    transform: translate(-150px, 0px); 
+    
+    /* [핵심 수정] 자간과 그림자 */
+    letter-spacing: 2px; /* 자간을 넓혀서 현대적인 느낌 강조 */
+    
+    /* 투박한 테두리 대신, 글자를 배경에서 띄워주는 부드러운 그림자 */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+    
+    opacity: 0.85; /* 살짝 투명도를 줘서 배경과 조화롭게 */
+    transition: all 0.3s ease;
+    transform: translate(-160px, 5px);
+}
+
+/* 메뉴 링크 스타일 */
+#header_2 a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+#header_2 a:hover {
+    color: #ffffff; /* 호버 시 더 밝게 */
+    opacity: 1;
+    /* 호버 시 글자 아래에 은은한 빛(Glow) 추가 */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); 
+}

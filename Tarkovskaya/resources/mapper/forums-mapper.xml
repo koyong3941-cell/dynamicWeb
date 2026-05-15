@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="forums-mapper">
+<select id="selectForumsCount" resultType = "int"> 
+SELECT
+	COUNT(*)
+FROM 
+	FORUMS_BOARD
+WHERE
+	STATUS = 'N'
+</select>
+<select id="selectForumsList" parameterType = "page" resultType = "forums">
+SELECT 
+	BOARD_NO,
+	T.USER_ID, 
+	BOARD_TITLE, 
+	CREATE_DATE, 
+	COUNT
+FROM
+	FORUMS_BOARD F
+JOIN
+	TAR_MEMBER T USING(USER_NO)
+WHERE
+	F.STATUS = 'N'
+ORDER
+	BY
+	CREATE_DATE
+	OFFSET #{offset} ROWS FETCH NEXT #{boardLimit} ROWS ONLY
+</select>
+<insert id="insertForums">
+INSERT INTO 
+	FORUMS_BOARD (
+		USER_NO,
+        BOARD_TITLE,
+        BOARD_CONTENT)
+VALUES (
+	#{userNo},
+	#{boardTitle},
+	#{boardContent}
+ )
+</insert>
+<update id="updateCount" >
+UPDATE
+	FORUMS_BOARD
+SET
+COUNT = COUNT + 1
+WHERE
+	BOARD_NO = #{boardNo}
+AND
+	STATUS = 'N'
+</update>
+<select id="selectDetailList" resultType = "forums">
+SELECT 
+	BOARD_NO,
+	USER_NO,
+	T.USER_ID, 
+	CREATE_DATE, 
+	BOARD_TITLE, 
+	BOARD_CONTENT,
+	COUNT
+FROM
+	FORUMS_BOARD F
+JOIN
+	TAR_MEMBER T USING(USER_NO)
+WHERE
+	BOARD_NO = #{boardNo}
+AND
+	F.STATUS = 'N'
+</select>
+</mapper>

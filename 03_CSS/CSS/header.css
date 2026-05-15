@@ -1,0 +1,75 @@
+/* 헤더: 상단에 딱 붙음 */
+header {
+    /* 1. 위치 고정 및 상단 배치 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; 
+    
+    /* 2. 배경색: 하단 푸터와 어울리는 어두운 반투명 (검정 40% 정도) */
+    background-color: rgba(10, 2, 2, 0.4); 
+    
+    /* 3. 유리 효과 (뒷배경 흐림) */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    /* 4. 디자인 디테일 */
+    border-bottom-right-radius: 0px;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* 미세한 경계선 */
+
+    display: flex;
+    align-items: center; /* 내부 요소 수직 중앙 정렬 */
+}
+
+
+#header_3 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 40px;
+}
+
+#header_3 button {
+    background: none;
+    border: none;
+    color: #ffffff;
+    padding: 10px 20px;
+    
+    /* [수정] 가져온 폰트로 교체 */
+    font-family: 'VinSansPro-Light', sans-serif !important;
+    font-size: 18px;    /* 폰트가 얇으므로 크기를 살짝 조절 */
+    font-weight: 400;   /* Light 폰트 기본 굵기 */
+    
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    
+    /* [디테일] 폰트가 얇을수록 자간(letter-spacing)이 넓어야 고급스럽습니다 */
+    letter-spacing: 2px; 
+    opacity: 0.7;       /* 평소엔 은은하게 배경과 동화 */
+    
+    /* 미세한 텍스트 쉐도우 (폰트 가독성 보조) */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 마우스 올렸을 때 효과 */
+#header_3 button:hover {
+    opacity: 1;
+    color: #ffffff;
+    /* 글자가 얇기 때문에 글로우 효과를 너무 강하게 주면 글씨가 뭉개질 수 있어 살짝만 조절 */
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    letter-spacing: 4px; /* 살짝 벌어지는 모션 유지 */
+}
+
+#header_3 button:active {
+    transform: translateY(1px); /* 클릭 시 눌리는 느낌 */
+}
+
+
+
+/* 내부 레이아웃 정렬 */
+#header_1 { flex: 2; }
+#header_2 { flex: 5.5; }
+#header_3 { flex: 2.5; }
